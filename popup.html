@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LOVELY BOY • APEX V40</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: min(395px, 100vw);
+      padding: 14px;
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      color: #fff;
+      background: radial-gradient(circle at top left, #ff1736, #110414 82%);
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 10px;
+      backdrop-filter: blur(14px);
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    button {
+      padding: 9px 6px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    button.active {
+      background: linear-gradient(135deg, #ff1736, #ff6b00);
+      border-color: #fff;
+      box-shadow: 0 0 12px rgba(255, 23, 54, 0.75);
+    }
+    input[type=text], input[type=password] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(0, 0, 0, 0.48);
+      color: #fff;
+      margin-bottom: 7px;
+    }
+    input[type=range] { width: 100%; accent-color: #ff1736; }
+    .sld { background: rgba(0,0,0,0.30); padding: 8px; border-radius: 10px; font-size: 11px; }
+    video { width: 100%; max-height: 115px; border-radius: 10px; margin-top: 7px; background: #000; display: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div style="text-align:center;margin-bottom:10px;">
+    <div style="font-size:11px;letter-spacing:2px;color:#ffb703;font-weight:900;">LOVELY BOY • APEX V40</div>
+    <h2 style="margin:2px 0;">121 Fight & Studio 👑</h2>
+  </div>
+
+  <!-- LOCK SCREEN -->
+  <div id="lockBox" class="card" style="text-align:center;">
+    <div style="font-size:28px;">🔐</div>
+    <h4>Enter Serial Key to Unlock</h4>
+    <input type="text" id="keyInput" placeholder="LB-XXXX-XXXXXXXX">
+    <button id="unlockBtn" class="active" style="width:100%;margin-bottom:8px;">🚀 UNLOCK LIFETIME</button>
+    <div style="border-top:1px dashed rgba(255,255,255,0.3);padding-top:8px;">
+      <div style="font-size:11px;color:#ffb703;font-weight:800;margin-bottom:5px;">🔑 Admin Passkey Generator</div>
+      <input type="password" id="outPwd" placeholder="Master Password...">
+      <button id="outGenBtn" style="width:100%;">Generate Passkey</button>
+      <div id="outRes" style="font-family:monospace;font-size:12px;margin-top:6px;user-select:all;"></div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="appBox" hidden>
+    <div class="card">
+      <div class="row">
+        <span>🟢 MIC ENGINE ACTIVE</span>
+        <input type="checkbox" id="enabled" checked>
+      </div>
+      <div class="g2">
+        <button id="ch2Btn" class="active">⚔️ 121 FIGHT (TOP)</button>
+        <button id="ch1Btn">🎀 CUTE STUDIO</button>
+      </div>
+    </div>
+
+    <!-- CHAPTER 2: 121 FIGHT (DEFAULT TOP VOLUME) -->
+    <div id="ch2Box">
+      <div class="card">
+        <div class="g4">
+          <button class="fp active" data-fp="monster">🔥 Monster</button>
+          <button class="fp" data-fp="studio">🎙️ Studio</button>
+          <button class="fp" data-fp="echo">🌌 Echo</button>
+          <button class="fp" data-fp="bass">🔊 Bass</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row"><span>⚡ Extreme Fight Booster</span></div>
+        <div class="g2">
+          <div class="sld">GAIN: <b id="v-gainDb">18</b> dB<input type="range" id="s-gainDb" min="0" max="34" step="0.5" value="18"></div>
+          <div class="sld">LOUDNESS: <b id="v-loudness">3.8</b>x<input type="range" id="s-loudness" min="0.5" max="12" step="0.1" value="3.8"></div>
+          <div class="sld">BASS: <b id="v-lowShelfDb">6</b> dB<input type="range" id="s-lowShelfDb" min="-10" max="20" step="1" value="6"></div>
+          <div class="sld">CRISP: <b id="v-highShelfDb">6</b> dB<input type="range" id="s-highShelfDb" min="-10" max="20" step="1" value="6"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row"><span>🔒 Top Volume Lock (No Drop)</span><input type="checkbox" id="s-sustain" checked></div>
+        <div class="g2">
+          <div class="sld">TARGET: <b id="v-sustainTargetDb">-4</b> dB<input type="range" id="s-sustainTargetDb" min="-18" max="6" step="1" value="-4"></div>
+          <div class="sld">MAX BOOST: <b id="v-sustainMaxGain">14</b>x<input type="range" id="s-sustainMaxGain" min="1" max="24" step="1" value="14"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row"><span>🌊 Manual Echo (OFF = Zero Auto-Echo)</span><input type="checkbox" id="s-reverbEnabled"></div>
+        <div class="g2">
+          <div class="sld">DEPTH: <b id="v-reverbWet">0.22</b><input type="range" id="s-reverbWet" min="0" max="0.6" step="0.01" value="0.22"></div>
+          <div class="sld">REPEAT: <b id="v-reverbFeedback">0.34</b><input type="range" id="s-reverbFeedback" min="0" max="0.65" step="0.02" value="0.34"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 1: CUTE STUDIO -->
+    <div id="ch1Box" class="card" hidden>
+      <div class="row"><span>🎭 Zero-Helicopter Voice Changer</span></div>
+      <div class="g3">
+        <button class="vp active" data-vp="default">Normal</button>
+        <button class="vp" data-vp="studio">Studio</button>
+        <button class="vp" data-vp="girl">Sweet Girl</button>
+        <button class="vp" data-vp="anime">Cute Anime</button>
+        <button class="vp" data-vp="chipmunk">Chipmunk</button>
+        <button class="vp" data-vp="monster">Monster</button>
+        <button class="vp" data-vp="villain">Villain</button>
+        <button class="vp" data-vp="demon">Demon</button>
+        <button class="vp" data-vp="robot">Robot</button>
+        <button class="vp" data-vp="angel">Angel</button>
+      </div>
+    </div>
+
+    <!-- GALLERY AUDIO & VIDEO PLAYER -->
+    <div class="card">
+      <div class="row"><span>🎬 Gallery Audio & Video Player</span></div>
+      <div class="g3">
+        <button id="pickMediaBtn">📂 Select File</button>
+        <button id="playMediaBtn">⏯️ Play/Pause</button>
+        <button id="stopMediaBtn">⏹️ Stop</button>
+      </div>
+      <input type="file" id="mediaFile" accept="audio/*,video/*" hidden>
+      <video id="vidPreview" loop playsinline controls></video>
+      <div class="sld" style="margin-top:7px;">MEDIA VOLUME: <b id="v-mvol">85</b>%<input type="range" id="s-mvol" min="0" max="100" step="5" value="85"></div>
+    </div>
+
+    <!-- INSIDE PASSKEY GENERATOR -->
+    <details class="card">
+      <summary style="font-size:12px;font-weight:800;color:#ffb703;cursor:pointer;">🔑 Passkey Generator (Create Key for Users)</summary>
+      <div style="margin-top:8px;">
+        <input type="password" id="inPwd" placeholder="Master Password...">
+        <button id="inGenBtn" class="active" style="width:100%;">Generate New Passkey</button>
+        <div id="inRes" style="font-family:monospace;font-size:12px;margin-top:6px;user-select:all;text-align:center;"></div>
+      </div>
+    </details>
+  </div>
+  <script src="popup.js"></script>
+</body>
+  </html>
+                                                                
