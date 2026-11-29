@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "LOVELY BOY • APEX V40 👑",
+  "short_name": "LOVELY BOY V40",
+  "version": "40.0.0",
+  "description": "LOVELY BOY APEX V40 — Constant Top-Volume 121 Fight Engine, Cute Studio & Media Mixer.",
+  "author": "Lovely Boy",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "injector.js"
+      ],
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "LOVELY BOY • APEX V40 👑",
+    "default_popup": "popup.html"
+  }
+}
